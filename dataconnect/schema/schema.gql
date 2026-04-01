@@ -1,0 +1,68 @@
+type User @table {
+  id: UUID!
+  name: String!
+  email: String!
+  createdAt: Timestamp!
+}
+
+type Topic @table {
+  id: UUID!
+  title: String!
+  description: String!
+  difficulty: Int!
+  parentTopicId: UUID
+}
+
+type Prerequisite @table {
+  id: UUID!
+  dependentTopicId: UUID!
+  prerequisiteTopicId: UUID!
+}
+
+type UserProgress @table {
+  id: UUID!
+  userId: UUID!
+  topicId: UUID!
+  completed: Boolean!
+  progress: Float!
+}
+
+type UserNote @table {
+  id: UUID!
+  userId: UUID!
+  topicId: UUID!
+  content: String!
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+}
+
+type LearningPath @table {
+  id: UUID!
+  userId: UUID!
+  name: String!
+  description: String
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+}
+
+type LearningPathTopic @table {
+  id: UUID!
+  learningPathId: UUID!
+  topicId: UUID!
+  position: Int!
+}
+
+type Note @table {
+  id: UUID!
+  topicId: UUID!
+  content: String!
+  updatedAt: Timestamp!
+}
+
+type Problem @table {
+  id: UUID!
+  topicId: UUID!
+  title: String!
+  difficulty: Int!
+  link: String!
+}
